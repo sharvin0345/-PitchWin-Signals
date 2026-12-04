@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitchWin · XAUUSD Daily Range Breakout signals</title>
+<meta name="description" content="PitchWin XAUUSD signals: one Daily Range Breakout setup per trading day, live status and full result history.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">P</span><div><h1>PitchWin</h1><p>XAUUSD · Daily Range Breakout</p></div></div>
+  <div class="updated" id="updated">Loading…</div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main>
+  <section id="today" class="today" aria-live="polite"></section>
+  <section id="summary" class="summary"></section>
+  <section class="history">
+    <div class="hhead"><h2>History</h2>
+      <div class="filters" role="group" aria-label="Filter">
+        <button data-f="all" aria-pressed="true">All</button><button data-f="win">Wins</button><button data-f="loss">Losses</button><button data-f="none">No trigger</button>
+      </div></div>
+    <div id="feed"></div>
+  </section>
+  <section class="rules">
+    <h2>How the setup works</h2>
+    <ol>
+      <li>At the gold day open (17:00 New York, about 06:00 MYT in US summer / 07:00 MYT in winter) we take the day open <b>O</b> and yesterday's high–low range <b>R</b>.</li>
+      <li><b>BUY STOP</b> at O + 0.7 × R and <b>SELL STOP</b> at O − 0.7 × R. One cancels the other; max one trade a day.</li>
+      <li><b>Stop loss</b> at the day open. No fixed take-profit. At +1× the stop distance in profit, move the stop to entry (break-even).</li>
+      <li>Close any open trade 15 minutes before the New York day ends (about 04:45 / 05:45 MYT).</li>
+    </ol>
+    <p class="fine">Lot size: 0.01 lot risks about $1 per $1 the price moves to the stop. Each signal shows the balance needed for 1% risk on standard, raw and prop accounts, and the USC balance for cent accounts (check your broker's cent contract size).</p>
+  </section>
+  <footer><p id="disclaimer">⚠️ Not financial advice. Past results don't guarantee future ones. Risk only money you can afford to lose.</p>
+  <p class="fine">Prices: public live quotes (bid), not your broker's feed; your fills, spread and timing can differ. <a href="?demo=1" style="color:inherit">Replay of recent days</a>.</p></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
