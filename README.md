@@ -1,6 +1,6 @@
 # PitchWin Signals
 
-Public page for PitchWin XAUUSD Daily Range Breakout signals. One setup per trading day. All times in MYT (Asia/Kuala_Lumpur).
+Public page for PitchWin XAUUSD gold signals. One setup per trading day, with every result published. All times in MYT (Asia/Kuala_Lumpur).
 
 Live page: https://sharvin0345.github.io/-PitchWin-Signals/
 
@@ -8,6 +8,6 @@ A replay of recent days (not live) is at [this page with ?demo=1](https://sharvi
 
 ## Disclaimer
 
-Not financial advice. Backtest 2015–2026: profit factor about 1.25, about 44% wins, losing streaks of 10 or more happened. Past results don't guarantee future ones. Risk only money you can afford to lose.
+Not financial advice. Trading gold and other leveraged products carries a high risk of loss. Past results don't guarantee future results. Risk only money you can afford to lose.
 
 Prices come from a public live quote feed, not your broker. Your fills, spread and timing can differ.
