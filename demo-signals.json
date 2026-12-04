@@ -8,7 +8,7 @@
  "updated": "2026-12-04T14:11:02+08:00",
  "feed": "Swissquote public quotes (bid) + TradingView OANDA daily H/L check",
  "model_spread": 0.25,
- "disclaimer": "⚠️ Not financial advice. Backtest 2015–2026: profit factor ~1.25, ~44% wins, losing streaks of 10+ happened. Past results don't guarantee future ones. Risk only money you can afford to lose.",
+ "disclaimer": "Not financial advice. Past results don't guarantee future results. Risk only money you can afford to lose.",
  "summary": {
   "days": 10,
   "trades": 6,
