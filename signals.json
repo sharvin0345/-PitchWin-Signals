@@ -1,25 +1,65 @@
 {
  "pair": "XAUUSD",
- "strategy": "Daily Range Breakout",
+ "strategy": "Range Breakout + QM Zone",
  "brand": "PitchWin",
  "date": "2026-12-04",
  "timezone": "Asia/Kuala_Lumpur",
  "offset": "+08:00",
- "updated": "2026-12-04T14:12:03+08:00",
- "feed": "Swissquote public quotes (bid) + TradingView OANDA daily H/L check",
+ "updated": "2026-12-04T16:13:22+08:00",
+ "feed": "Swissquote public quotes (bid) + TradingView OANDA daily H/L check + Dukascopy M1 history",
  "model_spread": 0.25,
- "disclaimer": "⚠️ Not financial advice. Backtest 2015–2026: profit factor ~1.25, ~44% wins, losing streaks of 10+ happened. Past results don't guarantee future ones. Risk only money you can afford to lose.",
+ "disclaimer": "⚠️ Not financial advice. Past results don't guarantee future ones. Risk only money you can afford to lose.",
+ "strategies": [
+  {
+   "key": "drb",
+   "name": "Range Breakout",
+   "schedule": "one setup per trading day at the gold day open"
+  },
+  {
+   "key": "qmz",
+   "name": "QM Zone",
+   "schedule": "a few setups a week, any time of day (M5/M15)"
+  }
+ ],
  "summary": {
-  "days": 0,
   "trades": 0,
   "wins": 0,
   "losses": 0,
   "breakeven": 0,
-  "no_trigger": 0,
   "win_rate": null,
   "net_pips": 0,
   "profit_factor": null,
+  "days": 0,
+  "no_trigger": 0,
+  "not_filled": 0,
   "since": null
+ },
+ "summaries": {
+  "drb": {
+   "trades": 0,
+   "wins": 0,
+   "losses": 0,
+   "breakeven": 0,
+   "win_rate": null,
+   "net_pips": 0,
+   "profit_factor": null,
+   "days": 0,
+   "no_trigger": 0,
+   "since": null
+  },
+  "qmz": {
+   "trades": 0,
+   "wins": 0,
+   "losses": 0,
+   "breakeven": 0,
+   "win_rate": null,
+   "net_pips": 0,
+   "profit_factor": null,
+   "signals": 0,
+   "not_filled": 0,
+   "net_r": 0,
+   "since": null
+  }
  },
  "signals": []
 }
