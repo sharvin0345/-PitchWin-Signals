@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07080b">
 <meta name="color-scheme" content="dark">
 <title>PitchWin · Gold (XAUUSD) signals</title>
-<meta name="description" content="PitchWin: one precise XAUUSD gold setup per trading day. Live status, live chart and a transparent result history.">
+<meta name="description" content="PitchWin: precise XAUUSD gold setups from two strategies, Range Breakout and QM Zone. Live status, live chart and a transparent result history.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0d12'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-3' fill='none' stroke='%23e3c26b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,17 +44,27 @@
 <main class="wrap">
   <section class="hero">
     <p class="eyebrow">XAUUSD · Gold signals</p>
-    <h1>One precise gold setup.<br><em>Every trading day.</em></h1>
-    <p class="lead">Clear levels posted at the New York day open, tracked to the close, with every result published.</p>
+    <h1>Precise gold setups.<br><em>Two strategies, one feed.</em></h1>
+    <p class="lead"><b>Range Breakout</b> posts at every New York day open. <b>QM Zone</b> fires a few times a week when a QM forms inside a supply or demand zone. Clear levels, tracked live, every result published.</p>
     <div class="cta">
       <a class="btn gold" href="https://t.me/PitchWinSignal" target="_blank" rel="noopener"><svg><use href="#i-send"/></svg>Join on Telegram</a>
       <a class="btn ghost" href="#chart">Live chart</a>
     </div>
   </section>
 
-  <section id="status" class="card status" aria-live="polite"></section>
+  <section class="block first" id="active">
+    <div class="bhead"><h2>Active setups</h2><span class="muted" id="activeN"></span></div>
+    <div class="act" aria-live="polite">
+      <div id="status" class="card status"></div>
+      <div id="qstatus" class="card status q-status"></div>
+    </div>
+  </section>
 
-  <section id="stats" class="stats" aria-label="Results summary"></section>
+  <section class="block" id="perf">
+    <div class="bhead"><h2>Performance</h2><span class="muted" id="perfSince"></span></div>
+    <div id="stats" class="stats" aria-label="Results summary"></div>
+    <div id="split" class="split" aria-label="Results by strategy"></div>
+  </section>
 
   <section id="chart" class="block">
     <div class="bhead"><h2>Live gold chart</h2><span class="muted">XAUUSD · OANDA</span></div>
@@ -66,11 +76,16 @@
 
   <section class="block" id="history">
     <div class="bhead"><h2>Results</h2>
+    </div>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filter by strategy">
+        <button data-s="all" aria-pressed="true">All</button><button data-s="drb" aria-pressed="false"><i class="sd drb"></i>Range Breakout</button><button data-s="qmz" aria-pressed="false"><i class="sd qmz"></i>QM Zone</button>
+      </div>
       <div class="seg" role="group" aria-label="Filter results">
         <button data-f="all" aria-pressed="true">All</button><button data-f="win" aria-pressed="false">Wins</button><button data-f="loss" aria-pressed="false">Losses</button>
       </div>
     </div>
-    <p class="note">Pips: 1 pip = $0.10 of gold price. Tap a row for the full levels.</p>
+    <p class="note">Pips: 1 pip = $0.10 of gold price. QM Zone results are the average of its 3 parts. Tap a row for the full levels.</p>
     <div id="feed" class="feed"></div>
     <div id="quiet"></div>
   </section>
@@ -79,22 +94,37 @@
     <div class="bhead"><h2>Lot size guide</h2></div>
     <div class="card lots">
       <div class="lot-in">
+        <label class="full">Strategy<select id="ls"><option value="drb">Range Breakout · latest setup</option><option value="qmz">QM Zone · latest setup</option></select></label>
         <label>Account equity (USD)<input id="eq" type="text" inputmode="decimal" value="10,000" autocomplete="off"></label>
         <label>Risk per trade<select id="rk"><option value="0.005">0.5%</option><option value="0.01" selected>1%</option><option value="0.02">2%</option></select></label>
       </div>
       <div class="lot-out" id="lotout"></div>
-      <p class="fine">Standard lot = 100 oz, so 0.01 lot moves about $1 per $1 of gold. Cent accounts: use equity in USD (USC ÷ 100) and confirm your broker's cent contract size. Lots are rounded down to 0.01.</p>
+      <p class="fine">Standard lot = 100 oz, so 0.01 lot moves about $1 per $1 of gold. QM Zone splits the lot into 3 equal parts, one per take-profit. Cent accounts: use equity in USD (USC ÷ 100) and confirm your broker's cent contract size. Lots are rounded down to 0.01.</p>
     </div>
   </section>
 
   <section class="block" id="how">
-    <div class="bhead"><h2>How the setup works</h2></div>
-    <ol class="steps">
-      <li><span class="n">1</span><div><b>Levels at the day open</b><p>At the gold day open (17:00 New York, about 06:00–07:00 MYT) we take the day open <b>O</b> and yesterday's high–low range <b>R</b>.</p></div></li>
-      <li><span class="n">2</span><div><b>Two pending orders</b><p><b>Buy stop</b> at O + 0.7 × R and <b>sell stop</b> at O − 0.7 × R. One cancels the other: one trade a day at most.</p></div></li>
-      <li><span class="n">3</span><div><b>Defined risk</b><p>Stop loss at the day open. No fixed take-profit. At +1× the stop distance, the stop moves to entry (break-even).</p></div></li>
-      <li><span class="n">4</span><div><b>Day-end exit</b><p>Any open trade is closed 15 minutes before the New York day ends (about 04:45–05:45 MYT).</p></div></li>
-    </ol>
+    <div class="bhead"><h2>How the setups work</h2></div>
+    <div class="how">
+      <div class="how-col">
+        <div class="how-h"><i class="sd drb"></i><b>Range Breakout</b><span>1 setup per trading day</span></div>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Levels at the day open</b><p>At the gold day open (17:00 New York, about 06:00–07:00 MYT) we take the day open <b>O</b> and yesterday's high–low range <b>R</b>.</p></div></li>
+          <li><span class="n">2</span><div><b>Two pending orders</b><p><b>Buy stop</b> at O + 0.7 × R and <b>sell stop</b> at O − 0.7 × R. One cancels the other: one trade a day at most.</p></div></li>
+          <li><span class="n">3</span><div><b>Defined risk</b><p>Stop loss at the day open. No fixed take-profit. At +1× the stop distance, the stop moves to entry (break-even).</p></div></li>
+          <li><span class="n">4</span><div><b>Day-end exit</b><p>Any open trade is closed 15 minutes before the New York day ends (about 04:45–05:45 MYT).</p></div></li>
+        </ol>
+      </div>
+      <div class="how-col">
+        <div class="how-h"><i class="sd qmz"></i><b>QM Zone</b><span>a few setups a week</span></div>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Supply and demand zones</b><p>We map fresh <b>supply and demand zones</b> on M15 and H1: a tight base followed by a strong move away (at least 1.5 × ATR). A zone is dropped once price closes through it.</p></div></li>
+          <li><span class="n">2</span><div><b>QM inside the zone</b><p>On M5 or M15 we wait for a <b>QM</b> (quasimodo): a new high or low that fails and breaks structure the other way. The setup only counts when its entry or its head sits inside a zone on the same side: buys at demand, sells at supply.</p></div></li>
+          <li><span class="n">3</span><div><b>Limit entry, 3 targets</b><p>A <b>limit order</b> at the QM level, stop loss just beyond the QM head. <b>TP1, TP2 and TP3</b> sit at 1×, 2× and 3× the risk. Close one third at each.</p></div></li>
+          <li><span class="n">4</span><div><b>Protect, then let it run</b><p>When TP1 hits, the stop moves to entry. An order not filled within 3 hours is cancelled, and anything still open after about 2 trading days is closed.</p></div></li>
+        </ol>
+      </div>
+    </div>
   </section>
 </main>
 
