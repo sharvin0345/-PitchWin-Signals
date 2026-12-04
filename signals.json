@@ -1,0 +1,25 @@
+{
+ "pair": "XAUUSD",
+ "strategy": "Daily Range Breakout",
+ "brand": "PitchWin",
+ "date": "2026-12-04",
+ "timezone": "Asia/Kuala_Lumpur",
+ "offset": "+08:00",
+ "updated": "2026-12-04T14:12:03+08:00",
+ "feed": "Swissquote public quotes (bid) + TradingView OANDA daily H/L check",
+ "model_spread": 0.25,
+ "disclaimer": "⚠️ Not financial advice. Backtest 2015–2026: profit factor ~1.25, ~44% wins, losing streaks of 10+ happened. Past results don't guarantee future ones. Risk only money you can afford to lose.",
+ "summary": {
+  "days": 0,
+  "trades": 0,
+  "wins": 0,
+  "losses": 0,
+  "breakeven": 0,
+  "no_trigger": 0,
+  "win_rate": null,
+  "net_pips": 0,
+  "profit_factor": null,
+  "since": null
+ },
+ "signals": []
+}
