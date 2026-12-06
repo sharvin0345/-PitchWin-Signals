@@ -2,10 +2,10 @@
  "pair": "XAUUSD",
  "strategy": "Range Breakout + QM Zone",
  "brand": "PitchWin",
- "date": "2026-12-04",
+ "date": "2026-12-07",
  "timezone": "Asia/Kuala_Lumpur",
  "offset": "+08:00",
- "updated": "2026-12-04T16:25:49+08:00",
+ "updated": "2026-12-07T06:05:29+08:00",
  "feed": "Swissquote public quotes (bid) + TradingView OANDA daily H/L check + Dukascopy M1 history",
  "model_spread": 0.25,
  "disclaimer": "⚠️ Not financial advice. Past results don't guarantee future ones. Risk only money you can afford to lose.",
@@ -32,7 +32,7 @@
   "days": 0,
   "no_trigger": 0,
   "not_filled": 0,
-  "since": null
+  "since": "2026-12-07"
  },
  "summaries": {
   "drb": {
@@ -45,7 +45,7 @@
    "profit_factor": null,
    "days": 0,
    "no_trigger": 0,
-   "since": null
+   "since": "2026-12-07"
   },
   "qmz": {
    "trades": 0,
@@ -61,5 +61,70 @@
    "since": null
   }
  },
- "signals": []
+ "signals": [
+  {
+   "id": 2,
+   "time_sent": "2026-12-07T06:05:29+08:00",
+   "direction": "SELL",
+   "order": "SELL STOP",
+   "zone_low": 3683.79,
+   "zone_high": 3683.79,
+   "sl": 3795.15,
+   "tp1": null,
+   "tp2": null,
+   "tp3": null,
+   "be_trigger": 3572.43,
+   "status": "⏳ Pending · active until 05:45 MYT",
+   "has_tiers": false,
+   "medium": null,
+   "day": "2026-12-07",
+   "day_open": 3795.15,
+   "prev_range": 159.09,
+   "active_from": "2026-12-07T06:10:29+08:00",
+   "close_by": "2026-12-08T05:45:00+08:00",
+   "oco_with": 1,
+   "state": "pending",
+   "entry": null,
+   "filled_at": null,
+   "exit": null,
+   "closed_at": null,
+   "result": null,
+   "result_pips": null,
+   "ran_pips": null,
+   "strategy": "drb",
+   "strategy_name": "Range Breakout"
+  },
+  {
+   "id": 1,
+   "time_sent": "2026-12-07T06:05:29+08:00",
+   "direction": "BUY",
+   "order": "BUY STOP",
+   "zone_low": 3906.51,
+   "zone_high": 3906.51,
+   "sl": 3795.15,
+   "tp1": null,
+   "tp2": null,
+   "tp3": null,
+   "be_trigger": 4017.87,
+   "status": "⏳ Pending · active until 05:45 MYT",
+   "has_tiers": false,
+   "medium": null,
+   "day": "2026-12-07",
+   "day_open": 3795.15,
+   "prev_range": 159.09,
+   "active_from": "2026-12-07T06:10:29+08:00",
+   "close_by": "2026-12-08T05:45:00+08:00",
+   "oco_with": 2,
+   "state": "pending",
+   "entry": null,
+   "filled_at": null,
+   "exit": null,
+   "closed_at": null,
+   "result": null,
+   "result_pips": null,
+   "ran_pips": null,
+   "strategy": "drb",
+   "strategy_name": "Range Breakout"
+  }
+ ]
 }
