@@ -1,13 +1,9 @@
 # PitchWin Signals
 
-Public page for PitchWin XAUUSD gold signals from two strategies: Range Breakout (one setup per trading day at the New York day open) and QM Zone (a QM inside a supply or demand zone, a few setups a week, with TP1/TP2/TP3). Every result is published. All times in MYT (Asia/Kuala_Lumpur).
+Public, static signal page for the **NY Open 15m Opening Range Breakout + 50% Fibonacci pullback** strategy on **XAUUSD** and **NAS100**.
 
-Live page: https://sharvin0345.github.io/-PitchWin-Signals/
+- `index.html`, `app.js` and `styles.css` make up the page. It reads `signals.json` (live, updated by the runner) every 60 s.
+- `?demo=1` loads `demo-signals.json`, a replay of recent New York sessions on real Dukascopy M1 prices.
+- Rules: the opening range is the first 15m candle (09:30–09:45 New York). The first 5m close outside it sets BUY/SELL. Entry is a limit at the 50% Fib from the opposite range edge to the breakout extreme. SL goes beyond the opposite edge, TP1/TP2/TP3 sit at 1R/2R/3R, SL moves to entry after TP1, and everything is flat at 16:00 New York.
 
-A replay of the last 10 trading days on real gold prices (not live) is at [this page with ?demo=1](https://sharvin0345.github.io/-PitchWin-Signals/?demo=1).
-
-## Disclaimer
-
-Not financial advice. Trading gold and other leveraged products carries a high risk of loss. Past results don't guarantee future results. Risk only money you can afford to lose.
-
-Prices come from a public live quote feed, not your broker. Your fills, spread and timing can differ.
+Not financial advice.
