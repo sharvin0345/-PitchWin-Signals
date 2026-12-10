@@ -222,3 +222,17 @@ details.quiet[open]>summary .chev{transform:rotate(180deg)}
   details.row>summary{gap:10px;padding:12px}
 }
 @media (prefers-reduced-motion:reduce){.dot{animation:none} html{scroll-behavior:auto}}
+
+/* v3: ORB + 50% Fib, two markets */
+.sd.xau{background:linear-gradient(135deg,#f6e3a3,#c9a14a)} .sd.nas{background:linear-gradient(135deg,#9fd8ff,#5b8cff)}
+.stag.xau{color:var(--gold);border-color:rgba(227,194,107,.28);background:var(--gold-bg)} .stag.nas{color:#a9c4ff;border-color:rgba(122,160,255,.3);background:rgba(91,140,255,.07)}
+.ttl b .stag.xau,.q b .stag.xau{color:var(--gold)} .ttl b .stag.nas,.q b .stag.nas{color:#a9c4ff}
+.status.mk-nas:before{background:linear-gradient(90deg,transparent,rgba(122,160,255,.75),transparent)}
+.lv6{grid-template-columns:1fr 1fr}
+.lv .o span i{background:#a9c4ff}
+@media (min-width:700px){.lv6{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:860px){.act .lv6{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.act .lv6{grid-template-columns:repeat(4,1fr)} .act{grid-template-columns:1fr}}
+.how .steps,#how .steps{grid-template-columns:1fr}
+@media (min-width:700px){#how .steps{grid-template-columns:1fr 1fr}}
+#chart .bhead .seg{margin-left:auto}
