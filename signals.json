@@ -34,7 +34,7 @@
   "session_end": "16:00 New York"
  },
  "timezone": "Asia/Kuala_Lumpur",
- "updated": "2026-12-11T00:08:32+08:00",
+ "updated": "2026-12-11T09:41:57+08:00",
  "feed": "Dukascopy M1 BID candles (XAUUSD, NAS100 CFD) · live cross-check: Swissquote XAU/USD quotes, Yahoo Finance ^NDX",
  "disclaimer": "⚠️ Not financial advice. Past results don't guarantee future ones. Risk only money you can afford to lose.",
  "summary": {
@@ -47,7 +47,7 @@
   "win_rate": null,
   "net_r": 0,
   "profit_factor": null,
-  "not_filled": 0,
+  "not_filled": 1,
   "no_breakout": 0,
   "tp1": 0,
   "tp3": 0,
@@ -82,7 +82,7 @@
    "win_rate": null,
    "net_r": 0,
    "profit_factor": null,
-   "not_filled": 0,
+   "not_filled": 1,
    "no_breakout": 0,
    "tp1": 0,
    "tp3": 0,
@@ -97,8 +97,8 @@
    "symbol": "NAS100",
    "strategy": "orb_fib",
    "day": "2026-12-10",
-   "state": "pending",
-   "status": "Limit order waiting for the 50% pullback",
+   "state": "not_filled",
+   "status": "Not filled (cancelled at 16:00 NY)",
    "or_high": 27001.331,
    "or_low": 26556.721,
    "or_set_at": "2026-12-10T22:45:00+08:00",
@@ -121,7 +121,8 @@
    "risk_units": 349.6,
    "tp_hits": 0,
    "filled_at": null,
-   "ran_units": 0.0
+   "ran_units": 0.0,
+   "closed_at": "2026-12-11T05:00:00+08:00"
   },
   {
    "id": 200001,
